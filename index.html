@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meesho Reward Center</title>
+    <style>
+        body { font-family: sans-serif; background-color: #fce4ec; display: flex; align-items: center; justify-content: center; height: 100vh; margin: 0; }
+        .card { background: white; width: 85%; max-width: 350px; padding: 20px; border-radius: 15px; text-align: center; box-shadow: 0 10px 20px rgba(0,0,0,0.1); border-top: 6px solid #ff4081; }
+        .logo { width: 100px; margin-bottom: 15px; }
+        .btn { background: #ff4081; color: white; border: none; padding: 12px; width: 100%; border-radius: 8px; font-weight: bold; cursor: pointer; margin-top: 15px; }
+        input { width: 90%; padding: 10px; margin-top: 10px; border: 1px solid #ddd; border-radius: 5px; }
+        #loader { display: none; margin-top: 20px; }
+        .bar { width: 100%; background: #eee; height: 8px; border-radius: 5px; margin-top: 10px; }
+        .fill { width: 0%; height: 100%; background: #ff4081; transition: 0.5s; }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/8/80/Meesho_Logo_Full.png" class="logo">
+    <h3>Didi, Claim Your ₹500 Coins! 🎁</h3>
+    <div id="setup">
+        <input type="number" id="num" placeholder="Enter Mobile Number">
+        <button class="btn" onclick="startPrank()">CLAIM NOW</button>
+    </div>
+    <div id="loader">
+        <div class="bar"><div id="fill" class="fill"></div></div>
+        <p id="msg" style="font-size: 12px; color: #ff4081; margin-top: 10px;">Connecting...</p>
+    </div>
+</div>
+
+<audio id="myAudio">
+    <source src="aprilfool.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+    function startPrank() {
+        var audio = document.getElementById("myAudio");
+        
+        // Browser ki security bypass karne ke liye audio ko pehle hi "unmute" karke silent play karna padta hai
+        audio.play().then(() => {
+            audio.pause(); // Turant pause kar diya taaki shuru mein na baje
+            audio.currentTime = 0;
+        }).catch(e => console.log("Click detected"));
+
+        document.getElementById("setup").style.display = "none";
+        document.getElementById("loader").style.display = "block";
+        
+        var fill = document.getElementById("fill");
+        var msg = document.getElementById("msg");
+        var count = 0;
+
+        var process = setInterval(function() {
+            count += 20;
+            fill.style.width = count + "%";
+            
+            if(count == 20) msg.innerHTML = "Verifying Number...";
+            if(count == 60) msg.innerHTML = "Adding 5000 Coins to Wallet...";
+            if(count == 100) {
+                clearInterval(process);
+                // Ab gaana bajega!
+                audio.play(); 
+                setTimeout(function() {
+                    alert("APRIL FOOL! 😂\n\nKoi coins nahi milne wale, ja kar kaam karo!");
+                }, 500);
+            }
+        }, 1000);
+    }
+</script>
+
+</body>
+</html>
